@@ -1,0 +1,51 @@
+#include <iostream>
+using namespace std;
+
+// Struktur Node untuk Binary Tree
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+
+    // Constructor
+    Node(int val) {
+        data = val;
+        left = nullptr;
+        right = nullptr;
+    }
+};
+
+// Fungsi insert untuk membangun tree
+Node* insert(Node* root, int val) {
+    if (root == nullptr) {
+        return new Node(val);
+    }
+    if (val < root->data) {
+        root->left = insert(root->left, val);
+    } else if (val > root->data) {
+        root->right = insert(root->right, val);
+    }
+    return root;
+}
+
+int countNodes(Node* root) {
+    // Base case: jika node kosong, tidak ada node untuk dihitung, return 0
+    if (root == nullptr) {
+        return 0;
+    }
+    
+    // Recursive case: jumlah node = 1 (node sekarang) + jumlah node di kiri + jumlah node di kanan
+    // Cara ini akan mengunjungi semua node di tree dan menjumlahkannya
+    return 1 + countNodes(root->left) + countNodes(root->right);
+}
+
+int main() {
+    Node* root = nullptr;
+    root = insert(root, 50);
+    insert(root, 30);
+    insert(root, 70);
+    insert(root, 20);
+
+    cout << "Jumlah total node dalam tree adalah: " << countNodes(root) << endl; // Output: 4
+    return 0;
+}
